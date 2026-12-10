@@ -22,19 +22,16 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.FrameLayout
-import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class LockOverlayService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var windowManager: WindowManager? = null
     private var overlayView: View? = null
-    private var unlockProgress: ProgressBar? = null
-    private var unlockCue: TextView? = null
+    private var unlockProgress: CircularProgressIndicator? = null
 
     private var holdStartedAt = 0L
     private var holding = false
@@ -141,16 +138,12 @@ class LockOverlayService : Service() {
         val inflater = LayoutInflater.from(this)
         val view = inflater.inflate(R.layout.overlay_lock, null)
         unlockProgress = view.findViewById(R.id.unlockProgress)
-        unlockCue = view.findViewById(R.id.unlockCue)
-        val unlockStrip = view.findViewById<FrameLayout>(R.id.unlockStrip)
 
-        // Swallow every touch on the dimmed area so underlying apps never receive them.
-        view.setOnTouchListener { _, _ -> true }
-
-        unlockStrip.setOnTouchListener { _, event ->
+        // Fully transparent cover: block all touches; hold anywhere to unlock.
+        view.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    beginHold()
+                    beginHold(event.x, event.y)
                     true
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
@@ -171,7 +164,6 @@ class LockOverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            // Keep media apps audible; do not dim the screen beyond our own scrim.
             layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         }
@@ -181,12 +173,17 @@ class LockOverlayService : Service() {
         overlayView = view
     }
 
-    private fun beginHold() {
+    private fun beginHold(x: Float, y: Float) {
         holding = true
         holdStartedAt = SystemClock.uptimeMillis()
-        unlockProgress?.visibility = View.VISIBLE
-        unlockProgress?.progress = 0
-        unlockCue?.setText(R.string.overlay_progress)
+        unlockProgress?.let { progress ->
+            progress.progress = 0
+            progress.visibility = View.VISIBLE
+            // Center the ring on the finger.
+            val size = progress.indicatorSize.toFloat()
+            progress.translationX = x - size / 2f
+            progress.translationY = y - size / 2f
+        }
         handler.removeCallbacks(progressTicker)
         handler.post(progressTicker)
     }
@@ -196,7 +193,6 @@ class LockOverlayService : Service() {
         handler.removeCallbacks(progressTicker)
         unlockProgress?.progress = 0
         unlockProgress?.visibility = View.INVISIBLE
-        unlockCue?.setText(R.string.overlay_unlock_cue)
     }
 
     private fun unlock() {
@@ -225,7 +221,6 @@ class LockOverlayService : Service() {
         }
         overlayView = null
         unlockProgress = null
-        unlockCue = null
     }
 
     private fun vibrateUnlock() {
@@ -242,7 +237,7 @@ class LockOverlayService : Service() {
     companion object {
         const val ACTION_UNLOCK = "com.pocketlock.app.action.UNLOCK"
         const val ACTION_STATE_CHANGED = "com.pocketlock.app.action.STATE_CHANGED"
-        private const val CHANNEL_ID = "pocket_lock"
+        private const val CHANNEL_ID = "touch_lock"
         private const val NOTIFICATION_ID = 42
         private const val UNLOCK_HOLD_MS = 2000L
 

@@ -8,8 +8,6 @@
     <color name="moss_pressed">#FF25563F</color>
     <color name="leaf">#FF7CB89A</color>
     <color name="warning">#FFB86A2B</color>
-    <color name="overlay_scrim">#CC0E1612</color>
-    <color name="overlay_strip">#E61C2A24</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="ic_launcher_background">#FF2F6B4F</color>
+    <color name="ic_launcher_background">#FF1F4F3C</color>
 </resources>

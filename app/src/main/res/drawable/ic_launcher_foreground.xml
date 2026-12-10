@@ -4,7 +4,20 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Outer ripple -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,22A32,32 0 1,1 53.99,22Z"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFFFF" />
+    <!-- Inner ripple -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,30A24,24 0 1,1 53.99,30Z"
+        android:strokeWidth="3"
+        android:strokeColor="#CCFFFFFF" />
+    <!-- Lock body -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M54,30c-8.3,0 -15,6.7 -15,15v6h-3c-3.3,0 -6,2.7 -6,6v24c0,3.3 2.7,6 6,6h36c3.3,0 6,-2.7 6,-6V57c0,-3.3 -2.7,-6 -6,-6h-3v-6c0,-8.3 -6.7,-15 -15,-15zM54,36c5,0 9,4 9,9v6H45v-6c0,-5 4,-9 9,-9z" />
+        android:pathData="M54,44c-5.5,0 -10,4.5 -10,10v3h-2c-2.2,0 -4,1.8 -4,4v16c0,2.2 1.8,4 4,4h24c2.2,0 4,-1.8 4,-4V61c0,-2.2 -1.8,-4 -4,-4h-2v-3c0,-5.5 -4.5,-10 -10,-10zM54,48c3.3,0 6,2.7 6,6v3H48v-3c0,-3.3 2.7,-6 6,-6z" />
 </vector>

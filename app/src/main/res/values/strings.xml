@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Pocket Lock</string>
+    <string name="app_name">Touch Lock</string>
     <string name="tagline">Keep media playing. Block pocket taps.</string>
     <string name="how_it_works_title">How it works</string>
-    <string name="how_it_works_body">Start YouTube, Spotify, or any app you want to keep open. Then lock touch from the app, or from the Quick Settings tile (same panel as Airplane mode / Hotspot). Pocket Lock covers the screen so fabric or keys can\'t pause, skip, or open something else.</string>
+    <string name="how_it_works_body">Start YouTube, Spotify, or any app you want to keep open. Then lock from the app or the Quick Settings tile (same panel as Airplane mode / Hotspot). Touch Lock sits invisibly on top so fabric or keys can\'t pause, skip, or open something else.</string>
     <string name="unlock_hint_title">Unlock anytime</string>
-    <string name="unlock_hint_body">Tap the Quick Settings tile again, long-press the bottom unlock strip for about 2 seconds, or tap Unlock in the notification.</string>
+    <string name="unlock_hint_body">Hold anywhere on the screen for about 2 seconds (a ring fills under your finger), tap the Quick Settings tile again, or tap Unlock in the notification.</string>
     <string name="tile_section_title">Quick Settings tile</string>
-    <string name="tile_section_body">Add Pocket Lock next to Airplane mode and Hotspot. One tap locks touch; tap again to unlock.</string>
+    <string name="tile_section_body">Add Touch Lock next to Airplane mode and Hotspot. One tap locks touch; tap again to unlock.</string>
     <string name="add_tile">Add tile to Quick Settings</string>
     <string name="tile_added">Tile added — pull down the shade to find it</string>
-    <string name="tile_add_unavailable">Open Quick Settings, tap edit, and drag Pocket Lock in</string>
-    <string name="tile_label">Pocket Lock</string>
+    <string name="tile_add_unavailable">Open Quick Settings, tap edit, and drag Touch Lock in</string>
+    <string name="tile_label">Touch Lock</string>
     <string name="tile_subtitle_on">On · touch locked</string>
     <string name="tile_subtitle_off">Off</string>
     <string name="permission_title">Overlay permission needed</string>
-    <string name="permission_body">Android requires \"Display over other apps\" so Pocket Lock can sit above YouTube and catch accidental touches.</string>
+    <string name="permission_body">Android requires \"Display over other apps\" so Touch Lock can sit above YouTube and catch accidental touches.</string>
     <string name="grant_permission">Allow overlay</string>
     <string name="permission_granted">Overlay permission granted</string>
     <string name="lock_touch">Lock touch</string>
@@ -25,10 +25,6 @@
     <string name="notification_channel_name">Touch lock</string>
     <string name="notification_channel_desc">Shows while the screen touch lock is active</string>
     <string name="notification_title">Touch locked</string>
-    <string name="notification_text">Long-press the bottom strip or tap Unlock</string>
+    <string name="notification_text">Hold anywhere to unlock, or tap Unlock</string>
     <string name="notification_unlock">Unlock</string>
-    <string name="overlay_title">Touch locked</string>
-    <string name="overlay_subtitle">Media keeps playing · pocket-safe</string>
-    <string name="overlay_unlock_cue">Hold here to unlock</string>
-    <string name="overlay_progress">Keep holding…</string>
 </resources>

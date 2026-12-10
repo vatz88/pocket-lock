@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PocketLock"
+rootProject.name = "TouchLock"
 include(":app")
