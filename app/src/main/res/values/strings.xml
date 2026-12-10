@@ -27,4 +27,6 @@
     <string name="notification_title">Touch locked</string>
     <string name="notification_text">Hold anywhere to unlock, or tap Unlock</string>
     <string name="notification_unlock">Unlock</string>
+    <string name="overlay_failed">Couldn\'t start touch lock. Check overlay permission and try again.</string>
 </resources>
+

@@ -1,24 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/overlayRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent"
+    android:background="#01000000"
     android:clickable="true"
     android:focusable="true">
 
-    <!-- Hold-to-unlock progress only; appears under the finger, no labels. -->
-    <com.google.android.material.progressindicator.CircularProgressIndicator
+    <!-- Hold-to-unlock ring only; appears under the finger, no labels. -->
+    <ProgressBar
         android:id="@+id/unlockProgress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
         android:indeterminate="false"
         android:max="100"
         android:progress="0"
-        android:visibility="invisible"
-        app:indicatorColor="@color/leaf"
-        app:indicatorSize="72dp"
-        app:trackColor="#33FFFFFF"
-        app:trackThickness="5dp" />
+        android:progressDrawable="@drawable/progress_unlock_ring"
+        android:visibility="invisible" />
 </FrameLayout>

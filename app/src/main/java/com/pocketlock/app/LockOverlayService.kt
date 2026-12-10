@@ -17,21 +17,23 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.widget.ProgressBar
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
-import com.google.android.material.progressindicator.CircularProgressIndicator
 
 class LockOverlayService : Service() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var windowManager: WindowManager? = null
     private var overlayView: View? = null
-    private var unlockProgress: CircularProgressIndicator? = null
+    private var unlockProgress: ProgressBar? = null
 
     private var holdStartedAt = 0L
     private var holding = false
@@ -61,9 +63,13 @@ class LockOverlayService : Service() {
             else -> {
                 if (overlayView == null) {
                     startAsForeground()
-                    showOverlay()
-                    isRunning = true
-                    notifyStateChanged()
+                    if (showOverlay()) {
+                        isRunning = true
+                        notifyStateChanged()
+                    } else {
+                        stopForeground(STOP_FOREGROUND_REMOVE)
+                        stopSelf()
+                    }
                 }
             }
         }
@@ -134,43 +140,51 @@ class LockOverlayService : Service() {
             .build()
     }
 
-    private fun showOverlay() {
-        val inflater = LayoutInflater.from(this)
-        val view = inflater.inflate(R.layout.overlay_lock, null)
-        unlockProgress = view.findViewById(R.id.unlockProgress)
+    private fun showOverlay(): Boolean {
+        return try {
+            val inflater = LayoutInflater.from(this)
+            val view = inflater.inflate(R.layout.overlay_lock, null)
+            unlockProgress = view.findViewById(R.id.unlockProgress)
 
-        // Fully transparent cover: block all touches; hold anywhere to unlock.
-        view.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    beginHold(event.x, event.y)
-                    true
+            // Invisible cover: block all touches; hold anywhere to unlock.
+            view.setOnTouchListener { _, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        beginHold(event.x, event.y)
+                        true
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                        cancelHold()
+                        true
+                    }
+                    else -> true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    cancelHold()
-                    true
-                }
-                else -> true
             }
-        }
 
-        val layoutParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            layoutInDisplayCutoutMode =
-                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-        }
+            val layoutParams = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
 
-        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        windowManager?.addView(view, layoutParams)
-        overlayView = view
+            windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+            windowManager?.addView(view, layoutParams)
+            overlayView = view
+            true
+        } catch (error: Exception) {
+            Log.e(TAG, "Failed to show touch-lock overlay", error)
+            Toast.makeText(this, R.string.overlay_failed, Toast.LENGTH_LONG).show()
+            removeOverlay()
+            false
+        }
     }
 
     private fun beginHold(x: Float, y: Float) {
@@ -179,8 +193,8 @@ class LockOverlayService : Service() {
         unlockProgress?.let { progress ->
             progress.progress = 0
             progress.visibility = View.VISIBLE
-            // Center the ring on the finger.
-            val size = progress.indicatorSize.toFloat()
+            val size = progress.layoutParams.width.takeIf { it > 0 }?.toFloat()
+                ?: (72f * resources.displayMetrics.density)
             progress.translationX = x - size / 2f
             progress.translationY = y - size / 2f
         }
@@ -235,6 +249,7 @@ class LockOverlayService : Service() {
     }
 
     companion object {
+        private const val TAG = "TouchLock"
         const val ACTION_UNLOCK = "com.pocketlock.app.action.UNLOCK"
         const val ACTION_STATE_CHANGED = "com.pocketlock.app.action.STATE_CHANGED"
         private const val CHANNEL_ID = "touch_lock"
