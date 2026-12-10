@@ -1,6 +1,8 @@
 *.iml
 .gradle/
 /local.properties
+/keystore.properties
+/keystore/
 /.idea/
 .DS_Store
 /build/
@@ -8,7 +10,6 @@
 /captures/
 .externalNativeBuild/
 .cxx/
-*.apk
 *.ap_
 *.aab
 *.dex
@@ -19,3 +20,7 @@ out/
 .navigation/
 *.log
 .kotlin/
+
+# Ignore built APKs everywhere except the published release binary
+*.apk
+!releases/*.apk
