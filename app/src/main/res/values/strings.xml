@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pocket Lock</string>
+    <string name="tagline">Keep media playing. Block pocket taps.</string>
+    <string name="how_it_works_title">How it works</string>
+    <string name="how_it_works_body">Start YouTube, Spotify, or any app you want to keep open. Then tap Lock touch. Pocket Lock covers the screen so fabric or keys can\'t pause, skip, or open something else.</string>
+    <string name="unlock_hint_title">Unlock anytime</string>
+    <string name="unlock_hint_body">Long-press the bottom unlock strip for about 2 seconds, or tap Unlock in the notification.</string>
+    <string name="permission_title">Overlay permission needed</string>
+    <string name="permission_body">Android requires \"Display over other apps\" so Pocket Lock can sit above YouTube and catch accidental touches.</string>
+    <string name="grant_permission">Allow overlay</string>
+    <string name="permission_granted">Overlay permission granted</string>
+    <string name="lock_touch">Lock touch</string>
+    <string name="locked_status">Touch is locked</string>
+    <string name="ready_status">Ready to lock</string>
+    <string name="need_permission_status">Grant overlay permission first</string>
+    <string name="notification_channel_name">Touch lock</string>
+    <string name="notification_channel_desc">Shows while the screen touch lock is active</string>
+    <string name="notification_title">Touch locked</string>
+    <string name="notification_text">Long-press the bottom strip or tap Unlock</string>
+    <string name="notification_unlock">Unlock</string>
+    <string name="overlay_title">Touch locked</string>
+    <string name="overlay_subtitle">Media keeps playing · pocket-safe</string>
+    <string name="overlay_unlock_cue">Hold here to unlock</string>
+    <string name="overlay_progress">Keep holding…</string>
+</resources>
