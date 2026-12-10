@@ -194,9 +194,11 @@ class LockOverlayService : Service() {
             progress.progress = 0
             progress.visibility = View.VISIBLE
             val size = progress.layoutParams.width.takeIf { it > 0 }?.toFloat()
-                ?: (72f * resources.displayMetrics.density)
+                ?: (140f * resources.displayMetrics.density)
+            // Center on finger; large ring stays visible around the fingertip.
             progress.translationX = x - size / 2f
             progress.translationY = y - size / 2f
+
         }
         handler.removeCallbacks(progressTicker)
         handler.post(progressTicker)

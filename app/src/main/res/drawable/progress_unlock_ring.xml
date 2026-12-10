@@ -2,11 +2,11 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape
-            android:innerRadiusRatio="2.6"
+            android:innerRadiusRatio="2.2"
             android:shape="ring"
-            android:thickness="5dp"
+            android:thickness="10dp"
             android:useLevel="false">
-            <solid android:color="#40FFFFFF" />
+            <solid android:color="#66FFFFFF" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
@@ -16,9 +16,9 @@
             android:pivotY="50%"
             android:toDegrees="-90">
             <shape
-                android:innerRadiusRatio="2.6"
+                android:innerRadiusRatio="2.2"
                 android:shape="ring"
-                android:thickness="5dp"
+                android:thickness="10dp"
                 android:useLevel="true">
                 <solid android:color="@color/leaf" />
             </shape>

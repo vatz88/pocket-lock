@@ -11,8 +11,8 @@
     <ProgressBar
         android:id="@+id/unlockProgress"
         style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="72dp"
-        android:layout_height="72dp"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
         android:indeterminate="false"
         android:max="100"
         android:progress="0"
