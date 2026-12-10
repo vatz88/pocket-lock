@@ -6,20 +6,21 @@ A tiny Android utility that locks the touchscreen so you can keep media apps lik
 
 Install the signed release APK:
 
-**[releases/PocketLock-1.0.0.apk](./releases/PocketLock-1.0.0.apk)**
+**[releases/PocketLock-1.1.0.apk](./releases/PocketLock-1.1.0.apk)**
 
 1. Download the APK to your phone
 2. Open it and allow install from that source if Android asks
-3. Open **Pocket Lock** → allow **Display over other apps** → tap **Lock touch**
+3. Open **Pocket Lock** → allow **Display over other apps**
+4. Tap **Add tile to Quick Settings** (or edit the shade and drag **Pocket Lock** in)
 
 ## How to use
 
 1. Open YouTube (or any app) and start playback
-2. Open **Pocket Lock** and grant overlay permission
-3. Tap **Lock touch** — a dim overlay covers the screen and blocks every touch
-4. Unlock by **long-pressing the bottom strip for ~2 seconds**, or tap **Unlock** in the notification
+2. Pull down Quick Settings and tap the **Pocket Lock** tile (same panel as Airplane / Hotspot)
+3. Touch locks — a dim overlay blocks every tap; media keeps playing
+4. Unlock by tapping the tile again, long-pressing the bottom strip ~2 seconds, or **Unlock** in the notification
 
-Audio keeps playing while the overlay is up. Volume buttons still work.
+Volume buttons still work while locked.
 
 ## Build from source
 
@@ -49,5 +50,6 @@ Outputs:
 ## Notes
 
 - Min SDK 26 / target SDK 34
-- Version 1.0.0 — release build is R8-minified and signed
-- Unlock requires a deliberate 2-second hold so fabric in a pocket cannot release it
+- Version 1.1.0 — release build is R8-minified and signed
+- Quick Settings tile toggles lock like Airplane mode / Hotspot
+- Overlay unlock still requires a deliberate 2-second hold so fabric cannot release it

@@ -1,11 +1,14 @@
 package com.pocketlock.app
 
 import android.Manifest
+import android.app.StatusBarManager
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.pocketlock.app.databinding.ActivityMainBinding
+import java.util.concurrent.Executor
 
 class MainActivity : AppCompatActivity() {
 
@@ -44,6 +48,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.permissionButton.setOnClickListener { openOverlaySettings() }
         binding.lockButton.setOnClickListener { onLockPressed() }
+        binding.addTileButton.setOnClickListener { requestQuickSettingsTile() }
 
         maybeRequestNotificationPermission()
         refreshUi()
@@ -81,6 +86,38 @@ class MainActivity : AppCompatActivity() {
             }, 250L)
         }
         refreshUi()
+    }
+
+    private fun requestQuickSettingsTile() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Toast.makeText(this, R.string.tile_add_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val statusBarManager = getSystemService(StatusBarManager::class.java) ?: run {
+            Toast.makeText(this, R.string.tile_add_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val executor = Executor { command -> mainExecutor.execute(command) }
+        statusBarManager.requestAddTileService(
+            ComponentName(this, LockTileService::class.java),
+            getString(R.string.tile_label),
+            Icon.createWithResource(this, R.drawable.ic_tile_lock),
+            executor
+        ) { result ->
+            runOnUiThread {
+                when (result) {
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED,
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> {
+                        Toast.makeText(this, R.string.tile_added, Toast.LENGTH_SHORT).show()
+                    }
+                    else -> {
+                        Toast.makeText(this, R.string.tile_add_unavailable, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
     }
 
     private fun openOverlaySettings() {

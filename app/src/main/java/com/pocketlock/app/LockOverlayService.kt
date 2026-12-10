@@ -66,7 +66,7 @@ class LockOverlayService : Service() {
                     startAsForeground()
                     showOverlay()
                     isRunning = true
-                    sendBroadcast(Intent(ACTION_STATE_CHANGED).setPackage(packageName))
+                    notifyStateChanged()
                 }
             }
         }
@@ -76,7 +76,7 @@ class LockOverlayService : Service() {
     override fun onDestroy() {
         removeOverlay()
         isRunning = false
-        sendBroadcast(Intent(ACTION_STATE_CHANGED).setPackage(packageName))
+        notifyStateChanged()
         super.onDestroy()
     }
 
@@ -204,9 +204,14 @@ class LockOverlayService : Service() {
         vibrateUnlock()
         removeOverlay()
         isRunning = false
-        sendBroadcast(Intent(ACTION_STATE_CHANGED).setPackage(packageName))
+        notifyStateChanged()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+    }
+
+    private fun notifyStateChanged() {
+        sendBroadcast(Intent(ACTION_STATE_CHANGED).setPackage(packageName))
+        LockTileService.requestUpdate(this)
     }
 
     private fun removeOverlay() {
