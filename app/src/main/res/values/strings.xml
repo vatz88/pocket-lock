@@ -3,7 +3,7 @@
     <string name="app_name">Touch Lock</string>
     <string name="tagline">Keep media playing. Block pocket taps.</string>
     <string name="how_it_works_title">How it works</string>
-    <string name="how_it_works_body">Start YouTube, Spotify, or any app you want to keep open. Then lock from the app or the Quick Settings tile (same panel as Airplane mode / Hotspot). Touch Lock sits invisibly on top so fabric or keys can\'t pause, skip, or open something else.</string>
+    <string name="how_it_works_body">Start YouTube, Spotify, or any app you want to keep open. Then lock from the app or the Quick Settings tile (same panel as Airplane mode / Hotspot). Touch Lock sits invisibly on top so fabric or keys can\'t pause, skip, or open something else — and keeps the screen awake while locked.</string>
     <string name="unlock_hint_title">Unlock anytime</string>
     <string name="unlock_hint_body">Hold anywhere on the screen for about 2 seconds (a halo fills above your finger), tap the Quick Settings tile again, or tap Unlock in the notification.</string>
     <string name="tile_section_title">Quick Settings tile</string>
