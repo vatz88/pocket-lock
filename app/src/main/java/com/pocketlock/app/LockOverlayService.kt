@@ -23,7 +23,6 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -33,17 +32,19 @@ class LockOverlayService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var windowManager: WindowManager? = null
     private var overlayView: View? = null
-    private var unlockProgress: ProgressBar? = null
+    private var unlockHalo: UnlockHaloView? = null
 
     private var holdStartedAt = 0L
     private var holding = false
+    private var lastHapticBucket = -1
 
     private val progressTicker = object : Runnable {
         override fun run() {
             if (!holding) return
             val elapsed = SystemClock.uptimeMillis() - holdStartedAt
-            val progress = ((elapsed.toFloat() / UNLOCK_HOLD_MS) * 100f).toInt().coerceIn(0, 100)
-            unlockProgress?.progress = progress
+            val fraction = (elapsed.toFloat() / UNLOCK_HOLD_MS).coerceIn(0f, 1f)
+            unlockHalo?.progress = fraction
+            maybeHapticTick(fraction)
             if (elapsed >= UNLOCK_HOLD_MS) {
                 unlock()
             } else {
@@ -144,13 +145,17 @@ class LockOverlayService : Service() {
         return try {
             val inflater = LayoutInflater.from(this)
             val view = inflater.inflate(R.layout.overlay_lock, null)
-            unlockProgress = view.findViewById(R.id.unlockProgress)
+            unlockHalo = view.findViewById(R.id.unlockHalo)
 
-            // Invisible cover: block all touches; hold anywhere to unlock.
             view.setOnTouchListener { _, event ->
                 when (event.actionMasked) {
                     MotionEvent.ACTION_DOWN -> {
                         beginHold(event.x, event.y)
+                        true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        // Keep the halo anchored above the finger as it drifts.
+                        if (holding) positionHalo(event.x, event.y)
                         true
                     }
                     MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
@@ -190,25 +195,31 @@ class LockOverlayService : Service() {
     private fun beginHold(x: Float, y: Float) {
         holding = true
         holdStartedAt = SystemClock.uptimeMillis()
-        unlockProgress?.let { progress ->
-            progress.progress = 0
-            progress.visibility = View.VISIBLE
-            val size = progress.layoutParams.width.takeIf { it > 0 }?.toFloat()
-                ?: (140f * resources.displayMetrics.density)
-            // Center on finger; large ring stays visible around the fingertip.
-            progress.translationX = x - size / 2f
-            progress.translationY = y - size / 2f
-
-        }
+        lastHapticBucket = -1
+        unlockHalo?.progress = 0f
+        unlockHalo?.visibility = View.VISIBLE
+        positionHalo(x, y)
+        vibrateClick()
         handler.removeCallbacks(progressTicker)
         handler.post(progressTicker)
+    }
+
+    private fun positionHalo(x: Float, y: Float) {
+        val halo = unlockHalo ?: return
+        val size = halo.layoutParams.width.takeIf { it > 0 }?.toFloat()
+            ?: (168f * resources.displayMetrics.density)
+        // Sit above the fingertip so the arc isn't covered by the finger.
+        val lift = 56f * resources.displayMetrics.density
+        halo.translationX = x - size / 2f
+        halo.translationY = y - size / 2f - lift
     }
 
     private fun cancelHold() {
         holding = false
         handler.removeCallbacks(progressTicker)
-        unlockProgress?.progress = 0
-        unlockProgress?.visibility = View.INVISIBLE
+        unlockHalo?.progress = 0f
+        unlockHalo?.visibility = View.INVISIBLE
+        lastHapticBucket = -1
     }
 
     private fun unlock() {
@@ -236,18 +247,36 @@ class LockOverlayService : Service() {
             }
         }
         overlayView = null
-        unlockProgress = null
+        unlockHalo = null
     }
 
-    private fun vibrateUnlock() {
-        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val manager = getSystemService(VibratorManager::class.java)
-            manager.defaultVibrator
+    private fun maybeHapticTick(fraction: Float) {
+        val bucket = (fraction * 4f).toInt().coerceIn(0, 3)
+        if (bucket != lastHapticBucket && bucket > 0) {
+            lastHapticBucket = bucket
+            vibrateClick()
+        }
+    }
+
+    private fun vibrator(): Vibrator? {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            getSystemService(VibratorManager::class.java).defaultVibrator
         } else {
             @Suppress("DEPRECATION")
             getSystemService(Vibrator::class.java)
         }
-        vibrator?.vibrate(VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE))
+    }
+
+    private fun vibrateClick() {
+        vibrator()?.vibrate(
+            VibrationEffect.createOneShot(18, VibrationEffect.DEFAULT_AMPLITUDE)
+        )
+    }
+
+    private fun vibrateUnlock() {
+        vibrator()?.vibrate(
+            VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE)
+        )
     }
 
     companion object {

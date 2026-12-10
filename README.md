@@ -6,7 +6,7 @@ A tiny Android utility that locks the touchscreen so you can keep media apps lik
 
 Install the signed release APK:
 
-**[releases/TouchLock-1.2.2.apk](./releases/TouchLock-1.2.2.apk)**
+**[releases/TouchLock-1.3.0.apk](./releases/TouchLock-1.3.0.apk)**
 
 1. Download the APK to your phone
 2. Open it and allow install from that source if Android asks
@@ -18,7 +18,7 @@ Install the signed release APK:
 1. Open YouTube (or any app) and start playback
 2. Pull down Quick Settings and tap the **Touch Lock** tile (same panel as Airplane / Hotspot)
 3. The screen stays fully visible — no dimming or labels — but every touch is blocked
-4. Unlock by **holding anywhere for ~2 seconds** (a ring fills under your finger), tapping the tile again, or **Unlock** in the notification
+4. Unlock by **holding anywhere for ~2 seconds** (a halo fills above your finger), tapping the tile again, or **Unlock** in the notification
 
 Volume buttons still work while locked.
 
@@ -50,6 +50,6 @@ Outputs:
 ## Notes
 
 - Min SDK 26 / target SDK 34
-- Version 1.2.2 — release build is R8-minified and signed
+- Version 1.3.0 — release build is R8-minified and signed
 - Quick Settings tile toggles lock like Airplane mode / Hotspot
 - Overlay unlock requires a deliberate 2-second hold so fabric cannot release it

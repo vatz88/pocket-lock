@@ -7,15 +7,9 @@
     android:clickable="true"
     android:focusable="true">
 
-    <!-- Hold-to-unlock ring only; appears under the finger, no labels. -->
-    <ProgressBar
-        android:id="@+id/unlockProgress"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
-        android:indeterminate="false"
-        android:max="100"
-        android:progress="0"
-        android:progressDrawable="@drawable/progress_unlock_ring"
+    <com.pocketlock.app.UnlockHaloView
+        android:id="@+id/unlockHalo"
+        android:layout_width="168dp"
+        android:layout_height="168dp"
         android:visibility="invisible" />
 </FrameLayout>
